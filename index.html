@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AccredMaster — Indian Premier League · Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1465BC;
+  --primary-dark:#0F4E94;
+  --primary-50:#EFF5FB;
+  --primary-100:#DCE9F6;
+  --primary-200:#B8D2EC;
+  --green:#12805C;   --green-bg:#EAF6F1;
+  --orange:#C2570C;  --orange-bg:#FCF1E8;
+  --amber:#A16207;   --amber-bg:#FBF4E4;
+  --red:#C42B2B;     --red-bg:#FBEDED;
+  --ink:#17181C;
+  --ink-2:#4B4F58;
+  --ink-3:#85898F;
+  --line:#ECECEE;
+  --bg:#F7F7F8;
+  --side:#FCFCFC;
+  --card:#FFFFFF;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:13px;
+  display:flex;overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* ============ SIDEBAR ============ */
+.sidebar{
+  width:236px;min-width:236px;height:100vh;display:flex;flex-direction:column;
+  background:var(--side);border-right:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--ink);
+}
+.brand-mark svg{width:17px;height:17px}
+.brand-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+.brand-plan{font-size:11px;color:var(--ink-3);font-weight:500}
+.side-search{
+  margin:4px 12px 8px;display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 10px;height:34px;
+}
+.side-search svg{width:13px;height:13px;color:var(--ink-3);flex-shrink:0}
+.side-search input{flex:1;border:none;outline:none;background:none;font-size:12.5px;color:var(--ink);min-width:0}
+.side-search input::placeholder{color:var(--ink-3)}
+.kbd{font-size:10px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
+.nav{flex:1;overflow-y:auto;padding:4px 12px}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:14px 8px 6px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;
+  font-size:13px;font-weight:500;color:var(--ink-2);cursor:pointer;user-select:none;
+  margin-bottom:2px;transition:background .15s,color .15s;border:none;background:none;width:100%;text-align:left;
+  position:relative;
+}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;color:var(--ink-3);transition:color .15s}
+.nav-item:hover{background:#F1F1F3;color:var(--ink)}
+.nav-item:hover svg{color:var(--ink-2)}
+.nav-item .chev{margin-left:auto;transition:transform .2s;width:13px;height:13px}
+.nav-item.open .chev{transform:rotate(180deg)}
+.nav-sub{margin:2px 0 4px;padding-left:14px}
+.nav-sub .nav-item{font-size:12.5px;padding:7px 10px}
+.nav-item.active{background:#F1F1F3;color:var(--ink);font-weight:600}
+.nav-item.active::before{
+  content:'';position:absolute;left:-12px;top:7px;bottom:7px;width:3px;
+  background:var(--primary);border-radius:0 3px 3px 0;
+}
+.nav-item.active svg{color:var(--primary)}
+.ipl-dot{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5BA7EC,#15366B);display:grid;place-items:center;font-size:7px;font-weight:800;color:#FFD24A;flex-shrink:0}
+.sidebar-foot{padding:12px;border-top:1px solid var(--line)}
+.user-chip{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer;transition:background .15s}
+.user-chip:hover{background:#F1F1F3}
+.user-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0;display:block}
+.user-meta{flex:1;min-width:0}
+.user-name{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:11px;color:var(--ink-3)}
+.user-more{color:var(--ink-3);background:none;border:none;padding:4px;border-radius:6px}
+.user-more:hover{background:#E9E9EC;color:var(--ink)}
+
+/* ============ MAIN ============ */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;min-width:0}
+
+.topbar{
+  background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:14px 24px;flex-shrink:0;
+}
+.event-ident{display:flex;align-items:center;gap:11px;min-width:0}
+.event-logo{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%,#4D9BE8,#103A75);
+  display:grid;place-items:center;color:#FFD24A;font-size:9px;font-weight:800;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+}
+.event-title{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.event-sub{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;border-radius:10px;border:1px solid transparent;
+  font-size:12.5px;font-weight:600;padding:8px 14px;transition:all .15s;white-space:nowrap;background:none;
+}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:#fff;color:var(--ink-2);border-color:var(--line);box-shadow:0 1px 2px rgba(23,24,28,.04)}
+.btn-outline:hover{background:var(--bg);color:var(--ink)}
+
+/* ============ CONTENT ============ */
+.content{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+
+/* Stat strip (also filter tabs) */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 1px 2px rgba(23,24,28,.03);
+}
+.stat{
+  background:none;border:none;border-right:1px solid var(--line);
+  padding:14px 16px;cursor:pointer;text-align:left;position:relative;transition:background .15s;
+}
+.stat:last-child{border-right:none}
+.stat:hover{background:#FAFAFB}
+.stat::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--primary);opacity:0;transition:opacity .15s}
+.stat.on{background:var(--primary-50)}
+.stat.on::after{opacity:1}
+.stat-name{font-size:11.5px;font-weight:500;color:var(--ink-3);display:flex;align-items:center;gap:5px}
+.stat-name svg{width:12px;height:12px;opacity:.7}
+.stat-num{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.stat.on .stat-num{color:var(--primary)}
+.stat-sub{font-size:10.5px;color:var(--ink-3);margin-top:4px;display:flex;align-items:center;gap:5px}
+.pct-pill{font-size:10px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:5px;padding:1.5px 5px}
+
+/* Panel */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 1px 2px rgba(23,24,28,.03);display:flex;flex-direction:column;overflow:hidden;
+}
+.toolbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.search{
+  flex:1;min-width:240px;max-width:400px;display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:36px;
+  transition:all .15s;
+}
+.search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(20,101,188,.1)}
+.search svg{width:14px;height:14px;color:var(--ink-3);flex-shrink:0}
+.search input{flex:1;border:none;outline:none;background:none;font-size:12.5px;color:var(--ink)}
+.search input::placeholder{color:var(--ink-3)}
+.icon-badge{position:relative}
+.icon-badge .dot{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--primary);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.link-danger{background:none;border:none;color:var(--red);font-size:12px;font-weight:600;padding:6px 8px;border-radius:8px}
+.link-danger:hover{background:var(--red-bg)}
+.toolbar .spacer{flex:1}
+.visible-count{font-size:12px;color:var(--ink-3)}
+
+/* Table */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:960px}
+thead th{
+  position:sticky;top:0;background:#FAFAFB;z-index:2;
+  font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#FAFAFB}
+tbody tr.sel{background:var(--primary-50)}
+tbody tr:last-child td{border-bottom:none}
+.cb{appearance:none;width:16px;height:16px;border:1.5px solid #D2D4D8;border-radius:5px;cursor:pointer;position:relative;transition:all .12s;background:#fff;vertical-align:middle}
+.cb:hover{border-color:var(--primary)}
+.cb:checked{background:var(--primary);border-color:var(--primary)}
+.cb:checked::after{content:'';position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cb:indeterminate{background:var(--primary);border-color:var(--primary)}
+.cb:indeterminate::after{content:'';position:absolute;left:3px;top:6px;width:8px;height:2px;background:#fff;border-radius:1px}
+.id-cell{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:12.5px}
+.person{display:flex;align-items:center;gap:10px;min-width:180px}
+.ava{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;display:block;background:#E9E9EC}
+.p-name{font-weight:600;font-size:13px;line-height:1.2}
+.p-desig{font-size:11px;color:var(--ink-3);margin-top:1px}
+.badge{
+  display:inline-flex;align-items:center;font-size:11px;font-weight:600;
+  border-radius:999px;padding:3.5px 10px;white-space:nowrap;
+}
+.b-approved{color:var(--green);background:var(--green-bg)}
+.b-pending{color:var(--orange);background:var(--orange-bg)}
+.b-incorrect{color:var(--amber);background:var(--amber-bg)}
+.b-rejected{color:var(--red);background:var(--red-bg)}
+.co-cell{color:var(--ink-2);font-weight:500}
+.cardtype{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.05em;border-radius:6px;padding:3px 8px;border:1px solid}
+.ct-vip{color:#92400E;background:#FBF4E4;border-color:#EFDFB4}
+.ct-loc{color:var(--primary);background:var(--primary-50);border-color:var(--primary-200)}
+.zones{display:flex;gap:4px;flex-wrap:wrap;max-width:240px}
+.zone{
+  font-size:10.5px;font-weight:500;border-radius:6px;padding:3px 8px;
+  background:#F4F4F5;color:var(--ink-2);border:1px solid var(--line);white-space:nowrap;
+}
+.print-flag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--ink-2);background:#F4F4F5;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.print-flag svg{width:10px;height:10px;color:var(--green)}
+.not-printed{font-size:11px;color:var(--ink-3)}
+.row-actions{display:flex;gap:2px;justify-content:flex-end}
+.ico-btn{
+  width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:none;
+  display:grid;place-items:center;color:var(--ink-3);transition:all .12s;
+}
+.ico-btn svg{width:14px;height:14px}
+.ico-btn:hover{background:#F1F1F3;color:var(--ink)}
+
+/* Floating bulk bar */
+.bulkbar{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+  display:flex;align-items:center;gap:6px;padding:8px 10px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 8px 30px rgba(23,24,28,.14),0 2px 8px rgba(23,24,28,.08);
+  opacity:0;pointer-events:none;transition:all .2s ease;z-index:50;
+}
+.bulkbar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.bulk-count{font-size:12.5px;font-weight:600;color:var(--ink);padding:0 8px 0 6px;border-right:1px solid var(--line);margin-right:2px;white-space:nowrap}
+.bulk-count b{color:var(--primary)}
+.chip-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+  border-radius:9px;padding:7px 12px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);transition:all .15s;white-space:nowrap;
+}
+.chip-btn svg{width:13px;height:13px}
+.chip-btn:hover{background:var(--bg);color:var(--ink)}
+.chip-approve:hover{color:var(--green);background:var(--green-bg);border-color:#CBE7DA}
+.chip-pending:hover{color:var(--orange);background:var(--orange-bg);border-color:#F2D8C2}
+.chip-incorrect:hover{color:var(--amber);background:var(--amber-bg);border-color:#EBDDB6}
+.chip-reject:hover{color:var(--red);background:var(--red-bg);border-color:#F1CACA}
+.chip-print:hover{color:var(--primary);background:var(--primary-50);border-color:var(--primary-200)}
+.bulk-close{width:28px;height:28px;border-radius:8px;border:none;background:none;color:var(--ink-3);display:grid;place-items:center}
+.bulk-close:hover{background:#F1F1F3;color:var(--ink)}
+.bulk-close svg{width:13px;height:13px}
+
+/* Footer / pagination */
+.tfoot{display:flex;align-items:center;gap:16px;padding:11px 14px;border-top:1px solid var(--line);background:#FAFAFB;flex-wrap:wrap}
+.tfoot .info{font-size:12px;color:var(--ink-3)}
+.tfoot .info b{color:var(--ink-2);font-weight:600}
+.tfoot .spacer{flex:1}
+.rows-per{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3)}
+select{
+  font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;cursor:pointer;outline:none;
+}
+select:focus{border-color:var(--primary)}
+.pager{display:flex;align-items:center;gap:3px}
+.pg{
+  min-width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:none;
+  font-size:12px;font-weight:600;color:var(--ink-2);display:grid;place-items:center;padding:0 6px;
+}
+.pg svg{width:13px;height:13px}
+.pg:hover:not(:disabled){background:#F1F1F3;color:var(--ink)}
+.pg.on{background:var(--primary);color:#fff}
+.pg:disabled{opacity:.4;cursor:not-allowed}
+.goto{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3)}
+.goto input{width:42px;height:30px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:12px;outline:none}
+.goto input:focus{border-color:var(--primary)}
+.goto button{background:none;border:none;color:var(--ink-2);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:3px;padding:5px 7px;border-radius:8px}
+.goto button:hover{background:#F1F1F3;color:var(--ink)}
+.empty{padding:46px 20px;text-align:center;color:var(--ink-3)}
+.empty svg{width:34px;height:34px;margin-bottom:8px;opacity:.4}
+.empty p{font-size:13px;font-weight:600;color:var(--ink-2)}
+.empty span{font-size:12px}
+
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#D5D7DB;border-radius:6px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+@media (max-width:1280px){.stat-strip{grid-template-columns:repeat(3,1fr)}.stat:nth-child(3){border-right:none}.stat:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12"/><path d="m3 7 9 5 9-5"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">AccredMaster</div>
+      <div class="brand-plan">Accreditation Suite</div>
+    </div>
+  </div>
+
+  <div class="side-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search">
+    <span class="kbd">⌘</span><span class="kbd">K</span>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-label">Main Menu</div>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="nav-item open" onclick="toggleEvents(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Events
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="nav-sub" id="eventsSub">
+      <button class="nav-item active"><span class="ipl-dot">IPL</span> Indian Premier League</button>
+    </div>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Reports
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+      Companies
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Handovers
+    </button>
+
+    <div class="nav-label">Administration</div>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Users
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+      Permissions
+    </button>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="user-chip">
+      <img class="user-ava" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Tom Cruise">
+      <div class="user-meta">
+        <div class="user-name">Tom Cruise</div>
+        <div class="user-role">Organizer</div>
+      </div>
+      <button class="user-more" title="Account menu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+  <header class="topbar">
+    <div class="event-ident">
+      <div class="event-logo">IPL</div>
+      <div>
+        <div class="event-title">Indian Premier League</div>
+        <div class="event-sub">Staff Accreditation</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        Overview
+      </button>
+      <button class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Import
+      </button>
+      <button class="btn btn-outline">
+        Event Details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Application
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- Status stat strip (clickable tabs) -->
+    <div class="stat-strip" id="statTabs">
+      <button class="stat on" data-tab="all">
+        <div class="stat-name">Total Applications</div>
+        <div class="stat-num">500</div>
+        <div class="stat-sub">vs last month <span class="pct-pill">+24</span></div>
+      </button>
+      <button class="stat" data-tab="approved">
+        <div class="stat-name">Approved</div>
+        <div class="stat-num">390</div>
+        <div class="stat-sub">78% of total</div>
+      </button>
+      <button class="stat" data-tab="pending">
+        <div class="stat-name">Pending</div>
+        <div class="stat-num">50</div>
+        <div class="stat-sub">10% of total</div>
+      </button>
+      <button class="stat" data-tab="incorrect">
+        <div class="stat-name">Incorrect</div>
+        <div class="stat-num">20</div>
+        <div class="stat-sub">4% of total</div>
+      </button>
+      <button class="stat" data-tab="rejected">
+        <div class="stat-name">Rejected</div>
+        <div class="stat-num">40</div>
+        <div class="stat-sub">8% of total</div>
+      </button>
+      <button class="stat" data-tab="printed">
+        <div class="stat-name">Printed</div>
+        <div class="stat-num">290</div>
+        <div class="stat-sub">58% of total</div>
+      </button>
+    </div>
+
+    <!-- Table panel -->
+    <section class="panel">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="Search for ID, name, status or something…">
+        </div>
+        <button class="btn btn-outline icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filter
+          <span class="dot">2</span>
+        </button>
+        <button class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>
+          Sort
+        </button>
+        <button class="link-danger" onclick="clearAll()">Clear All</button>
+        <div class="spacer"></div>
+        <span class="visible-count" id="visibleCount"></span>
+      </div>
+
+      <!-- Table -->
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px"><input type="checkbox" class="cb" id="selAll"></th>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Status</th>
+              <th>Designation</th>
+              <th>Company</th>
+              <th>Card Type</th>
+              <th>Access Area</th>
+              <th>Print</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="emptyState" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <p>No applications found</p>
+          <span>Try adjusting your search or filters.</span>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="tfoot">
+        <div class="rows-per">
+          Showing per page
+          <select><option>11</option><option>25</option><option>50</option><option>100</option></select>
+        </div>
+        <span class="info"><b id="rangeInfo">1–11</b> of <b>220</b> · <b>20</b> pages</span>
+        <div class="spacer"></div>
+        <div class="pager">
+          <button class="pg" disabled title="First page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg></button>
+          <button class="pg" disabled title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="pg on">1</button>
+          <button class="pg">2</button>
+          <button class="pg">3</button>
+          <span style="color:var(--ink-3);padding:0 2px">…</span>
+          <button class="pg">20</button>
+          <button class="pg" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <button class="pg" title="Last page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></button>
+        </div>
+        <div class="goto">
+          Go to page
+          <input type="text" id="gotoInput" placeholder="1">
+          <button>Go <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- Floating bulk actions -->
+<div class="bulkbar" id="bulkbar">
+  <span class="bulk-count" id="bulkCount"><b>0</b> Selected</span>
+  <button class="chip-btn chip-approve">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Approve
+  </button>
+  <button class="chip-btn chip-pending">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Pending
+  </button>
+  <button class="chip-btn chip-incorrect">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Incorrect
+  </button>
+  <button class="chip-btn chip-reject">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    Reject
+  </button>
+  <button class="chip-btn chip-print">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print
+  </button>
+  <button class="bulk-close" title="Clear selection" onclick="clearSelection()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<script>
+const STAFF = [
+  {id:4174,name:'Abhishek Verma', photo:'https://randomuser.me/api/portraits/men/11.jpg',  desig:'Supporting Staff',  co:'Demo',   card:'LOC', zones:['Zone 1','Zone 2','Zone 3','Field of Play'], status:'approved',  printed:true },
+  {id:4173,name:'Vineet Kumar',   photo:'https://randomuser.me/api/portraits/men/45.jpg',  desig:'Athlete',           co:'Demo 2', card:'VIP', zones:['Field of Play'],                            status:'approved',  printed:true },
+  {id:4172,name:'Kunti Malik',    photo:'https://randomuser.me/api/portraits/women/68.jpg',desig:'Technical Official',co:'Demo',   card:'VIP', zones:['Zone 1','Zone 2','Zone 3','Field of Play'], status:'incorrect', printed:false},
+  {id:4171,name:'Kiran Khandare', photo:'https://randomuser.me/api/portraits/men/77.jpg',  desig:'Technical Official',co:'Demo 2', card:'LOC', zones:['Zone 1','Zone 2','Zone 3','Field of Play'], status:'pending',   printed:false},
+  {id:4170,name:'Abhishek Verma', photo:'https://randomuser.me/api/portraits/men/22.jpg',  desig:'Supporting Staff',  co:'Demo',   card:'LOC', zones:['Zone 1','Zone 2','Zone 3','Field of Play'], status:'approved',  printed:false},
+  {id:4169,name:'Rahul Mehta',    photo:'https://randomuser.me/api/portraits/men/64.jpg',  desig:'Athlete',           co:'Demo',   card:'VIP', zones:['Field of Play'],                            status:'approved',  printed:true },
+  {id:4168,name:'Priya Nair',     photo:'https://randomuser.me/api/portraits/women/44.jpg',desig:'Technical Official',co:'Demo 2', card:'LOC', zones:['Zone 1','Zone 2'],                          status:'rejected',  printed:false},
+  {id:4167,name:'Sanjay Gupta',   photo:'https://randomuser.me/api/portraits/men/36.jpg',  desig:'Supporting Staff',  co:'Demo',   card:'LOC', zones:['Zone 1','Zone 2','Zone 3','Field of Play'], status:'approved',  printed:true },
+  {id:4166,name:'Meena Joshi',    photo:'https://randomuser.me/api/portraits/women/26.jpg',desig:'Athlete',           co:'Demo 2', card:'VIP', zones:['Zone 1','Field of Play'],                   status:'pending',   printed:false},
+  {id:4165,name:'Arjun Patel',    photo:'https://randomuser.me/api/portraits/men/52.jpg',  desig:'Technical Official',co:'Demo',   card:'LOC', zones:['Zone 1','Zone 3'],                          status:'approved',  printed:true },
+  {id:4164,name:'Divya Singh',    photo:'https://randomuser.me/api/portraits/women/12.jpg',desig:'Supporting Staff',  co:'Demo 2', card:'LOC', zones:['Zone 2','Zone 3'],                          status:'rejected',  printed:false},
+];
+const STATUS_META = {
+  approved:{label:'Approved',cls:'b-approved'},
+  pending:{label:'Pending',cls:'b-pending'},
+  incorrect:{label:'Incorrect',cls:'b-incorrect'},
+  rejected:{label:'Rejected',cls:'b-rejected'},
+};
+
+let activeTab='all', query='';
+const selected = new Set();
+
+function rowMatches(s){
+  if(activeTab==='printed'){ if(!s.printed) return false; }
+  else if(activeTab!=='all' && s.status!==activeTab) return false;
+  if(query){
+    const hay=(s.id+' '+s.name+' '+s.desig+' '+s.co+' '+s.card+' '+STATUS_META[s.status].label).toLowerCase();
+    if(!hay.includes(query)) return false;
+  }
+  return true;
+}
+
+function render(){
+  const tbody=document.getElementById('tbody');
+  const rows=STAFF.filter(rowMatches);
+  tbody.innerHTML=rows.map(s=>{
+    const m=STATUS_META[s.status];
+    const checked=selected.has(s.id)?'checked':'';
+    return `<tr class="${selected.has(s.id)?'sel':''}" data-id="${s.id}">
+      <td><input type="checkbox" class="cb row-cb" data-id="${s.id}" ${checked}></td>
+      <td class="id-cell">${s.id}</td>
+      <td><div class="person">
+        <img class="ava" src="${s.photo}" alt="${s.name}" loading="lazy">
+        <div><div class="p-name">${s.name}</div><div class="p-desig">${s.desig}</div></div>
+      </div></td>
+      <td><span class="badge ${m.cls}">${m.label}</span></td>
+      <td style="color:var(--ink-2)">${s.desig}</td>
+      <td class="co-cell">${s.co}</td>
+      <td><span class="cardtype ${s.card==='VIP'?'ct-vip':'ct-loc'}">${s.card}</span></td>
+      <td><div class="zones">${s.zones.map(z=>`<span class="zone">${z}</span>`).join('')}</div></td>
+      <td>${s.printed
+        ? `<span class="print-flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Printed</span>`
+        : `<span class="not-printed">—</span>`}</td>
+      <td><div class="row-actions">
+        <button class="ico-btn" title="View application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button class="ico-btn" title="Card preview / document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></button>
+        <button class="ico-btn" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('emptyState').style.display=rows.length?'none':'block';
+  document.getElementById('visibleCount').textContent=`Showing ${rows.length} of ${STAFF.length} on this page`;
+  document.getElementById('rangeInfo').textContent=rows.length?`1–${rows.length}`:'0';
+  tbody.querySelectorAll('.row-cb').forEach(cb=>cb.addEventListener('change',e=>{
+    const id=+e.target.dataset.id;
+    e.target.checked?selected.add(id):selected.delete(id);
+    syncSelection();
+  }));
+  syncSelection();
+}
+
+function syncSelection(){
+  const visible=STAFF.filter(rowMatches);
+  const visSel=visible.filter(s=>selected.has(s.id)).length;
+  const selAll=document.getElementById('selAll');
+  selAll.checked=visible.length>0&&visSel===visible.length;
+  selAll.indeterminate=visSel>0&&visSel<visible.length;
+  document.getElementById('bulkCount').innerHTML=`<b>${selected.size}</b> Selected`;
+  document.getElementById('bulkbar').classList.toggle('show',selected.size>0);
+  document.querySelectorAll('#tbody tr').forEach(tr=>tr.classList.toggle('sel',selected.has(+tr.dataset.id)));
+}
+
+function clearSelection(){
+  selected.clear();
+  render();
+}
+
+document.getElementById('selAll').addEventListener('change',e=>{
+  const visible=STAFF.filter(rowMatches);
+  visible.forEach(s=>e.target.checked?selected.add(s.id):selected.delete(s.id));
+  render();
+});
+
+document.getElementById('statTabs').addEventListener('click',e=>{
+  const btn=e.target.closest('.stat'); if(!btn)return;
+  document.querySelectorAll('.stat').forEach(s=>s.classList.remove('on'));
+  btn.classList.add('on');
+  activeTab=btn.dataset.tab;
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input',e=>{
+  query=e.target.value.trim().toLowerCase();
+  render();
+});
+
+function clearAll(){
+  query=''; activeTab='all'; selected.clear();
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.stat').forEach(s=>s.classList.toggle('on',s.dataset.tab==='all'));
+  render();
+}
+
+function toggleEvents(btn){
+  btn.classList.toggle('open');
+  document.getElementById('eventsSub').style.display=btn.classList.contains('open')?'block':'none';
+}
+
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();document.getElementById('searchInput').focus();}
+});
+
+render();
+</script>
+</body>
+</html>
