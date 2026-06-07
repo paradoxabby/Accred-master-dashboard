@@ -42,11 +42,7 @@ input{font-family:inherit}
   background:var(--side);border-right:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
-.brand-mark{
-  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
-  background:var(--ink);
-}
-.brand-mark svg{width:17px;height:17px}
+.brand-mark{width:38px;height:38px;flex-shrink:0;display:block}
 .brand-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
 .brand-plan{font-size:11px;color:var(--ink-3);font-weight:500}
 .side-search{
@@ -131,7 +127,7 @@ input{font-family:inherit}
 }
 .stat:last-child{border-right:none}
 .stat:hover{background:#FAFAFB}
-.stat::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--primary);opacity:0;transition:opacity .15s}
+.stat::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--primary);opacity:0;transition:opacity .15s}
 .stat.on{background:var(--primary-50)}
 .stat.on::after{opacity:1}
 .stat-name{font-size:11.5px;font-weight:500;color:var(--ink-3);display:flex;align-items:center;gap:5px}
@@ -284,9 +280,18 @@ select:focus{border-color:var(--primary)}
 <!-- ================= SIDEBAR ================= -->
 <aside class="sidebar">
   <div class="brand">
-    <div class="brand-mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12"/><path d="m3 7 9 5 9-5"/></svg>
-    </div>
+    <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="AccredMaster logo">
+      <defs>
+        <linearGradient id="amBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2E74C9"/><stop offset="1" stop-color="#283C9B"/>
+        </linearGradient>
+        <linearGradient id="amBlack" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0A0A0A"/><stop offset=".5" stop-color="#2E2E2E"/><stop offset="1" stop-color="#0A0A0A"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#amBlue)" fill-rule="evenodd" d="M50 5 95 93H5Z M50 54 66 93H34Z"/>
+      <path fill="none" stroke="url(#amBlack)" stroke-width="11" d="M24.5 90V37L50 61 75.5 37V90"/>
+    </svg>
     <div>
       <div class="brand-name">AccredMaster</div>
       <div class="brand-plan">Accreditation Suite</div>
@@ -386,12 +391,12 @@ select:focus{border-color:var(--primary)}
 
     <!-- Status stat strip (clickable tabs) -->
     <div class="stat-strip" id="statTabs">
-      <button class="stat on" data-tab="all">
+      <button class="stat" data-tab="all">
         <div class="stat-name">Total Applications</div>
         <div class="stat-num">500</div>
-        <div class="stat-sub">vs last month <span class="pct-pill">+24</span></div>
+        <div class="stat-sub">Across all statuses</div>
       </button>
-      <button class="stat" data-tab="approved">
+      <button class="stat on" data-tab="approved">
         <div class="stat-name">Approved</div>
         <div class="stat-num">390</div>
         <div class="stat-sub">78% of total</div>
@@ -546,7 +551,7 @@ const STATUS_META = {
   rejected:{label:'Rejected',cls:'b-rejected'},
 };
 
-let activeTab='all', query='';
+let activeTab='approved', query='';
 const selected = new Set();
 
 function rowMatches(s){
